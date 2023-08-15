@@ -6,17 +6,30 @@ This program performs <a href="https://en.wikipedia.org/wiki/Multiphoton_intrapu
 - Spectrometer data file: second harmonic spectrums, continuously written using [Specsoft](https://www.photonics.com/Products/Spectrometer_software/pr38474). See <a href="#compatibility">compatibility<a/> for format details.
 <h2> Required hardware </h2>
 <ul>
-<li> Spectrometer for appropriate wavelength range with variable exposure and averaging. 
+<li> Spectrometer for appropriate wavelength range (second harmonic) with variable exposure and averaging. A Photon Control SPM 002 was used.
 <li> 4f pulse shaper with CRi dual-mask SLM-640.
 </ul>
 
 ## Deployment
 The program folder contains the main program `generate_calibration_lookup_[version].vi` and a folder of necessary subVIs (LabView subroutines). It is recommended to create a shortcut to the main program (**with version information**) in the parent folder for easier access. The shortcut must be made on-device because Windows does not support relative paths in shortcuts. 
 
-
+<h1> //TODO </h1>
 
 # Operation
-This program is used to run the MIIPS procedure on a target laser pulse. For a typical run of 4-5 iterations, the approximate time is usually 20 minutes, due to amplitude fluctuations in the particular optical setup.
+This program is used to run the MIIPS procedure on a target laser pulse. The spectrometer (Photon Control SPM 002) should be set to 100ms exposure with 10-15 samples for averaging, depending on the severity of fluctuations. For a typical run of 4-5 iterations, the approximate time is usually around 20 minutes due to these long exposure time, which are needed to reduce amplitude fluctuations in this particular optical setup. 
+
+Using the packaged Specsoft spectrometer software, enable data logging on Excel>"row" mode. Note the logging file path, which should be selected in the "SHG spectrometer file" field. Determine the I/O port of the SLM, and select it in the "SLM COM Port" field. Locate the calibration files generated for both masks using the <a href="https://github.com/mondfleck/SLM-Calibration-2023S">SLM Calibration 2023S</a> program, and select both in the "Master Mask Calibration" and "Slave Mask Calibration" folders. Ensure that the correct mask calibration is selected. 
+
+Set the approximate wavelength range of the laser using the "Wavelength range (nm)" fields. Avoid clipping any part of the laser spectrum, as this field is only necessary to reduce processing for parts of the spectrum that don't have any signal. The "Termination" controls set the termination condition for the program. The program stops when either "Threshold" or "Max iterations" condition is reached. "Threshold" terminates the program when the amplitude (`max - min`) of the phase correction applied in an iteration is below the set threshold. The "Max iterations" condition stops the program once the set number of iterations completes. Typically, setting "Threshold" to `0` and "Max iterations" to `4` or `5` respectively is sufficient. 
+
+The parameters "Alpha (rad)", "Gamma (fs)", and "Delta increment (rad)" refer to the parameters in the sinusoidal reference function which is being scanned through a delta range of `4pi`. "Alpha" should be kept between `pi`-`2pi` (e.g. `6` rad) so that the entire range of phase is scanned. Gamma should be set to a value near the expected temporal FWHM width of the transform-limited pulse (e.g. `59` fs). Gamma values that are too large will lead to better resolved diagonals on the traces but also potentially problematic sidebands, while values that are too small will lead to poorly resolved diagonals that may look more blob-shaped rather than linear. During operation, these diagonals appear on the spectrometer readings as a sharp peak that scans across the spectrum range right-to-left. "Delta increment (rad)" refers to how much the delta is incremented when the reference function is being scanned. A value of `0.1` rad is typical. Smaller increments may lead to more accurate phase retrieval at the cost of longer time.
+
+Use the "Phase folder" field to specify the location to save the retrieved phase file. It will be automatically named `phase_kick_yymmdd-HHMMSS.txt`.
+
+There are a number of indicators for monitoring progress and checking results. The "Current iteration" indicator displays the current iteration number. The "reference function" and "second derivative" displays the reference function and its second derivative as specified using alpha and gamma. The "SLM mask file" and "Raw phase file" indicators display the path of the saved phase files. Only the "Raw phase file" is relevant—the "SLM mask file" is a legacy feature for compatibility with an older version of Shroyon's Mask Apply program. Finally, the SLM indicator flashes when the SLM is in operation. Monitor this indicator, as the SLM is known to occasionally have connection issues which may cause it to stop functioning and for the LED indicator on the SLM to turn red. The STOP button is used to stop the program when the MIIPS process is complete. 
+
+The two graphs are used for checking results after processing. The phase graphs are on the left, with the best approximation for the phase at each iteration graphed. The phase curves should appear to somewhat converge (the differences between each iteration should be decreasing). The MIIPS traces for each iteration can be found on the right. Using the index control just left of the graph, the signature diagonal lines in the MIIPS should visually become straighter. There are also dots (in actuality LabVIEW cursors) which mark the regions in which maximums in the trace are searched for (green dots) and the location of those maximums (white plus-signs). These maximums should also straighten out, although this may not always occur in the fringes due to low signal-to-noise. These cursors help with troubleshooting any issues, since we can ensure that maximums are being found where we expect (and if not, make the necessary changes). 
+
 
 ```mermaid
 flowchart TD;
