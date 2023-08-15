@@ -3,10 +3,12 @@ This program performs <a href="https://en.wikipedia.org/wiki/Multiphoton_intrapu
 
 ## Required data
 - Pulse shaper SLM calibrations (two masks): calibrations generated using <a href="https://github.com/mondfleck/SLM-Calibration-2023S">SLM Calibration 2023S<a/>
-- Spectrometer data file: spectrometer spectrums, continuously written using [Specsoft](https://www.photonics.com/Products/Spectrometer_software/pr38474). See <a href="#compatibility">compatibility<a/> for format details.
+- Spectrometer data file: second harmonic spectrums, continuously written using [Specsoft](https://www.photonics.com/Products/Spectrometer_software/pr38474). See <a href="#compatibility">compatibility<a/> for format details.
 <h2> Required hardware </h2>
-- Spectrometer for appropriate wavelength range with variable exposure and averaging. 
-- 4f pulse shaper with CRi dual-mask SLM-640.
+<ul>
+<li> Spectrometer for appropriate wavelength range with variable exposure and averaging. 
+<li> 4f pulse shaper with CRi dual-mask SLM-640.
+</ul>
 
 ## Deployment
 The program folder contains the main program `generate_calibration_lookup_[version].vi` and a folder of necessary subVIs (LabView subroutines). It is recommended to create a shortcut to the main program (**with version information**) in the parent folder for easier access. The shortcut must be made on-device because Windows does not support relative paths in shortcuts. 
@@ -14,10 +16,7 @@ The program folder contains the main program `generate_calibration_lookup_[versi
 
 
 # Operation
-To calibrate a dual-mask SLM, this program should be used to generate calibration files for each of the two masks. Data collection for calibrating a mask is done by recording the spectra out of the 4f pulse shaper as the voltages on the mask being calibrated are scanned across the intended calibration range. The voltages on the other mask should be held steady. 
-To obtain the pixel-wavelength calibration, choose two pixels to calibrate and empirically set the voltage for each pixel so that the light there is effectively blocked. The spectrum should drop at the corresponding wavelength on the spectrometer.
-
-Follow the process below to generate a calibration for one SLM mask.
+This program is used to run the MIIPS procedure on a target laser pulse. For a typical run of 4-5 iterations, the approximate time is usually 20 minutes, due to amplitude fluctuations in the particular optical setup.
 
 ```mermaid
 flowchart TD;
