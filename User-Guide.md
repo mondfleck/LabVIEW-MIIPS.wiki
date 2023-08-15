@@ -28,37 +28,7 @@ Use the "Phase folder" field to specify the location to save the retrieved phase
 
 There are a number of indicators for monitoring progress and checking results. The "Current iteration" indicator displays the current iteration number. The "reference function" and "second derivative" displays the reference function and its second derivative as specified using alpha and gamma. The "SLM mask file" and "Raw phase file" indicators display the path of the saved phase files. Only the "Raw phase file" is relevant—the "SLM mask file" is a legacy feature for compatibility with an older version of Shroyon's Mask Apply program. Finally, the SLM indicator flashes when the SLM is in operation. Monitor this indicator, as the SLM is known to occasionally have connection issues which may cause it to stop functioning and for the LED indicator on the SLM to turn red. The STOP button is used to stop the program when the MIIPS process is complete. 
 
-The two graphs are used for checking results after processing. The phase graphs are on the left, with the best approximation for the phase at each iteration graphed. The phase curves should appear to somewhat converge (the differences between each iteration should be decreasing). The MIIPS traces for each iteration can be found on the right. Using the index control just left of the graph, the signature diagonal lines in the MIIPS should visually become straighter. There are also dots (in actuality LabVIEW cursors) which mark the regions in which maximums in the trace are searched for (green dots) and the location of those maximums (white plus-signs). These maximums should also straighten out, although this may not always occur in the fringes due to low signal-to-noise. These cursors help with troubleshooting any issues, since we can ensure that maximums are being found where we expect (and if not, make the necessary changes). 
-
-
-```mermaid
-flowchart TD;
-    A(START) -->id1[Load spectra and voltage files];
-    id1 --> id2[Run processing];
-    id2 --> id3{Errors present?};
-    id3 --Yes--> id4[Adjust settings];
-    id4 -->id2;
-    id3 --No--> id5[Save calibration file]
-    id5 --> B(END)
-```
-- [Load files](#file)
-- [Run processing](#process-data)
-- Check for errors
-    - Use [status indicators](#status-ribbon)
-    - Manually check [graphs](#graph-panel) at all wavelengths, especially the [output phase](#extracted-data-bottom-graph)
-- Adjust [settings](#options-panel). Note that changes to any settings in the options pane are not reflected until data is reprocessed.
-- [Set filename & location](#file) and [save file](#save-calibration-file)
-
-The program also has noise handling capabilities owing to multiple noise reduction and error correction passes done on the data. We trace the execution of the program and offer general instructions below. 
-
-- The spectra and voltage files are read to produce a 2D matrix of transmission/intensity values, which are the values of a function `f(V, lambda)` at the sampled voltages and wavelengths. 
-- The voltage-transmission traces for all pixels are globally normalized so all traces span the same range of `[-1, 1]`, which makes processing and reviewing output easier. 
-- The voltage range is then truncated so that voltages at which the SLM crystals do not operate predictably (e.g. below 450 counts, or any other range) are not calibrated. 
-- The spectrums at all voltages are downsampled (linear interp.) to only wavelengths that correspond to pixels on the SLM. There may be pixels on the SLM which correspond to wavelengths beyond the range of the spectrometer, or pixels which have too little signal-to-noise ratio in their voltage-transmission trace to calibrate (because they are not in the spectrum of the laser). As long as these wavelengths are also beyond the spectrum of the laser, there is no issue, and these pixels will be discarded for now and handled separately later. 
-- A rolling average is done over voltage-transmission traces to reduce high-frequency noise. 
-- To correct for voltage-dependent amplitude and offset changes in the voltage-transmission traces, we run a "local normalization" process. This ensures that all mins and maxes in the voltage-transmission trace have the same amplitude, otherwise there will be discontinuities in the voltage-phase calibration. This is achieved by finding all zero-crossings in the voltage-transmission trace within the range specified in the settings, and finding an extremum between each zero crossing (and the data endpoints) and classifying it as a min or a max. 
-- Then, we extract phase data from the locally normalized voltage-transmission traces. Simply taking the `arccos` will lead to a voltage-phase curve with many cusps and restricted to a range of `[0, pi]`. To extend the range, we use the previous max & min classifications to flip and offset-correct the phase between cusps, so that phase is always increasing w.r.t. voltage. 
-- Finally, we have post processing, in which we identify and correct for potential errors. We determine if voltage-transmission traces at certain wavelengths have an inconsistent number of zero-crossings compared to other wavelengths (although this may not necessarily be problematic), or if there any remaining cusps/discontinuities in the phase. If so, indicators on the front panel will turn red, and if the "Extrapolate" option is enabled (use this option as a last resort), the phase-voltage calibrations with issues will be extrapolated using traces at neighbouring wavelengths. The calibrations for pixels with wavelengths beyond the range of the spectrometer will also be "filled in" using the nearest pixel that could be calibrated.
+The two graphs are used for checking results after processing. The phase graphs are on the left, with the best approximation for the phase at each iteration. The phase curves should appear to somewhat converge (the differences between each iteration should be decreasing), although if the set range is too wide, the . The MIIPS traces for each iteration can be found on the right. Using the index control just left of the graph, the signature diagonal lines in the MIIPS should visually become straighter. There are also dots (in actuality LabVIEW cursors) which mark the regions in which maximums in the trace are searched for (green dots) and the location of those maximums (white plus-signs). These maximums should also straighten out, although this may not always occur in the fringes due to low signal-to-noise. These cursors help with troubleshooting any issues, since we can ensure that maximums are being found where we expect (and if not, make the necessary changes). 
 
 # Interface
 ![Front panel](/assets/88857710/a193d2ae-1c7a-4882-a7fc-a8b94afc2b81)
