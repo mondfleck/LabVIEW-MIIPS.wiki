@@ -31,52 +31,81 @@ The two graphs are used for checking results after processing. The phase graphs 
 The compensation phase is applied on the SLM after the program runs, so that the pulse may be viewed on the autocorrelator immediately after MIIPS is run. The output file can be used in the SLM Mask Apply program.
 
 # Interface
-![Front panel](/assets/88857710/a193d2ae-1c7a-4882-a7fc-a8b94afc2b81)
-## Spectrometer file selector
+![fp](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/8c680555-e56a-4623-87f1-c1352cc97334)
+
+## Spectrometer file
+![specfile](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/af6e87a3-5dc9-4b30-ae02-dd8497845ca3)
+
 - Select continuously written spectrometer data file
 
-## Calibration file selector
+## Calibration file
+![calib](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/4ee74d7d-c35f-466c-8a88-e65ebf1313ce)
+
 - Select generated calibration files for both masks
 
 ## SLM COM Port
+![slmvisa](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/451c9afa-b49e-4398-a875-05448b4ef1d6)
+
 - Select virtual COM port corresponding to the SLM device
 
 ## Wavelength range
+![wlrange](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/6e6ea397-5ec0-439f-874b-16363d40b2b5)
+
 - Specify the approximate range of the laser (not very important as long as the range is big enough)
 
 ## Termination conditions
+![termcond](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/afd471eb-d769-41cb-8e47-515a8e4657de)
+
 - Specify conditions for program to terminate. Program will terminate once **either** condition (not both!) is met.
     - Threshold: program will terminate once phase correction retrieve in an iteration has `max`-`min` below the threshold
     - Max iterations: program will terminate once specified number of iterations are run
 
 ## Iteration indicator
+![itind](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/b6c23da2-9973-4201-9514-cd2bd38a0aaf)
+
 - Indicates currently running iteration
 
 ## Reference function parameters
+![reffun](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/89405269-1d61-4af4-8f53-429351256008)
+
 - Parameters for the reference function in MIIPS scans, `f(omega) = alpha*cos(gamma*omega - delta)` or in wavelengths, `f(lambda) = alpha*cos(gamma*2pi*c/lambda - delta)`. 
     - Alpha: should be at least `pi`, usually <`2pi` so that the reference function spans the entire `2pi` range of phases
     - Gamma: should be around the temporal FWHM of the desired transform limited pulse. Gamma values that are too large will lead to narrower diagonals on the traces but also potentially problematic sidebands, while values that are too small will lead to poorly resolved diagonals that may look more blob-shaped rather than linear.
     - Delta increment: the amount that delta is incremented each time. Typically set at `0.1`. Smaller increments may increase correction abilities at the cost of extended running time.
 
 ## Reference function indicators
+![reffuninds](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/27a071fc-ada6-489f-bda0-2c1eb9f5f886)
+
 - Indicates used reference function and second derivative of reference function.
 
 ## Phase folder
+![phasefolder](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/418e4170-deb0-4af3-9bfc-2ae11ea134ce)
+
 - Location to save file containing retrieved phase
 
 ## File indicators
+![fileindicator](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/daf7609b-21f6-462b-8fe1-4c86f10f7c46)
+
 - Displays locations that files were saved in. Indicator lights will light up once file is saved successfully.
 
 ## SLM indicator
+![SLMindicator](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/58918cd1-91ef-4850-92ae-2ab0245355f2)
+
 - Flashes during SLM operation (every time SLM voltages are applied). Monitor in case SLM has communication issues which may occur.
 
 ## Stop button
+![stopbutton](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/50804ab2-0cae-4f1e-a3a5-533a79390aa9)
+
 - Quits program after processing is finished and graphs have been checked.
 
 ## Phase graph
+![phasegraphs](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/03b7a528-abd1-44c5-81d4-b25dffe9775c)
+
 - Plots the total retrieved phase at each iteration. 
 
 ## Trace indicator
+![trace_empty](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/d1e25655-0022-4e1d-9a30-1530cbd592e4)
+
 - Displays the trace at each iteration as an intensive graph. The traces should straighten out as iterations progress. The green dots mark the boundaries for the regions where maximums are searched for, while the white plus-signs indicate where the maximums are found. 
 
 # Compatibility
