@@ -11,9 +11,7 @@ This program performs <a href="https://en.wikipedia.org/wiki/Multiphoton_intrapu
 </ul>
 
 ## Deployment
-The program folder contains the main program `generate_calibration_lookup_[version].vi` and a folder of necessary subVIs (LabView subroutines). It is recommended to create a shortcut to the main program (**with version information**) in the parent folder for easier access. The shortcut must be made on-device because Windows does not support relative paths in shortcuts. 
-
-<h1> //TODO </h1>
+The program folder contains the main program `_MIIPS.vi` and folders of necessary subVIs (LabVIEW subroutines). It is recommended to create a shortcut to the main program (**with version information**) in the parent folder for easier access. The shortcut must be made on-device because Windows does not support relative paths in shortcuts. Note that there may be overlap (i.e. subVIs of the same filename) between subVIs between LabVIEW MIIPS and SLM Calibration 2023S. These subVIs should be identical in the distributions, but if they have been modified after downloading, be careful of loading the right subVI in memory when running either program. 
 
 # Operation
 This program is used to run the MIIPS procedure on a target laser pulse. The spectrometer (Photon Control SPM 002) should be set to 100ms exposure with 10-15 samples for averaging, depending on the severity of fluctuations. For a typical run of 4-5 iterations, the approximate time is usually around 20 minutes due to these long exposure time, which are needed to reduce amplitude fluctuations in this particular optical setup. 
