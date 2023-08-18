@@ -18,9 +18,11 @@ This program is used to run the MIIPS procedure on a target beam to achieve tran
 
 Using the packaged Specsoft spectrometer software, the spectrometer (Photon Control SPM 002) should be set to 10ms exposure with 10-15 samples for averaging, depending on the severity of amplitude fluctuations. Adjust the beam intensity using the filter wheel so that the amplitude of the second harmonic of the unmodulated beam is sufficiently high (the larger the better) but not saturating. 
 
+(note: only white spectrum is relevant in below pictures)
+
 <img src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/74190009-df67-458d-b5b5-d5af9cde7ba1" width="800px" alt="Specsoft program during MIIPS operation">
 
-Enable data logging on Excel>"row" mode. Note the logging file path, which should be selected in the [SHG spectrometer file](#spectrometer-file) field. (note that `.dat` file extension is just a `.txt` file and can be read as one).
+Enable data logging on `Excel (XLS): Rows` mode. Note the logging file path, which should be selected in the [SHG spectrometer file](#spectrometer-file) field. (note that `.dat` file extension is just a `.txt` file and can be read as one).
 
 <img src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/02da8949-b49f-4e41-a72b-9a47667c1eaf" width="800px" alt="Specsoft data logging">
 
