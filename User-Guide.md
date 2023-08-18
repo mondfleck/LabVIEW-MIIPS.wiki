@@ -16,7 +16,11 @@ The program folder contains the main program `_MIIPS.vi` and folders of necessar
 # Operation
 This program is used to run the MIIPS procedure on a target beam to achieve transform-limited pulses. For a typical run of 4-5 iterations, the approximate runtime is usually around 10 minutes.
 
-Using the packaged Specsoft spectrometer software, the spectrometer (Photon Control SPM 002) should be set to 10ms exposure with 10-15 samples for averaging, depending on the severity of amplitude fluctuations. Adjust the beam intensity using the filter wheel so that the amplitude of the second harmonic of the unmodulated beam is sufficiently high (the larger the better) but not saturating. Enable data logging on Excel>"row" mode. Note the logging file path, which should be selected in the [SHG spectrometer file](#spectrometer-file) field. Determine the I/O port of the SLM, and select it in the [SLM COM Port](#slm-com-port) field. Locate the calibration files generated for both masks using the <a href="https://github.com/mondfleck/SLM-Calibration-2023S">SLM Calibration 2023S</a> program, and select both in the ["Master Mask Calibration" and "Slave Mask Calibration"](calibration-file) fields. Ensure that the correct mask calibration is selected. 
+Using the packaged Specsoft spectrometer software, the spectrometer (Photon Control SPM 002) should be set to 10ms exposure with 10-15 samples for averaging, depending on the severity of amplitude fluctuations. Adjust the beam intensity using the filter wheel so that the amplitude of the second harmonic of the unmodulated beam is sufficiently high (the larger the better) but not saturating. 
+
+Enable data logging on Excel>"row" mode. Note the logging file path, which should be selected in the [SHG spectrometer file](#spectrometer-file) field. 
+
+Determine the I/O port of the SLM, and select it in the [SLM COM Port](#slm-com-port) field. Locate the calibration files generated for both masks using the <a href="https://github.com/mondfleck/SLM-Calibration-2023S">SLM Calibration 2023S</a> program, and select both in the ["Master Mask Calibration" and "Slave Mask Calibration"](calibration-file) fields. Ensure that the correct mask calibration is selected. 
 
 Set the approximate wavelength range of the laser using the [Wavelength range (nm)](#wavelength-range) fields. Avoid clipping any part of the laser spectrum, as this field is only necessary to reduce processing for parts of the spectrum that don't have any signal. The [Termination](#termination-conditions) controls set the termination condition for the program. The program stops when either "Threshold" or "Max iterations" condition is reached. "Threshold" terminates the program when the amplitude (`max` - `min`) of the phase correction applied in an iteration is below the set threshold. The "Max iterations" condition stops the program once the set number of iterations completes. Typically, setting "Threshold" to `0` and "Max iterations" to `4` or `5` respectively is sufficient. 
 
@@ -104,9 +108,10 @@ The compensation phase is applied on the SLM after the program runs, so that the
 - Plots the total retrieved phase at each iteration. 
 
 ## Trace indicator
-![trace_empty](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/d1e25655-0022-4e1d-9a30-1530cbd592e4)
+<img width="956" alt="trace_0" src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/9fd3d232-e94c-4a19-8178-97963c715e85">
 
-- Displays the trace at each iteration as an intensive graph. The traces should straighten out as iterations progress. The green dots mark the boundaries for the regions where maximums are searched for, while the white plus-signs indicate where the maximums are found. 
+- Displays the trace at each iteration as an intensity graph. The traces should straighten out as iterations progress. The green dots mark the boundaries for the regions where maximums are searched for, while the white plus-signs indicate where the maximums are found. 
+[Extra images](#trace)
 
 # Compatibility
 This program was developed in tandem with the SLM Mask Apply programs developed by Shroyon at the Ultrafast Coherent Control Group at UBC. It was developed on LabVIEW 19.0.
@@ -125,4 +130,13 @@ All read and written files are tab-delimited text (`.txt`) files (note that Wind
 1. Coello, Y., Lozovoy, V. V., Gunaratne, T. C., Xu, B., Borukhovich, I., Tseng, C., Weinacht, T., & Dantus, M. (2008). Interference without an interferometer: A different approach to measuring, compressing, and shaping ultrashort laser pulses. Journal of the Optical Society of America B, 25(6), A140. [https://doi.org/10.1364/JOSAB.25.00A140](https://doi.org/10.1364/JOSAB.25.00A140)
 2. Lozovoy, V. V., Pastirk, I., & Dantus, M. (2004). Multiphoton intrapulse interference IV Ultrashort laser pulse spectral phase characterization and compensation. Optics Letters, 29(7), 775. [https://doi.org/10.1364/OL.29.000775](https://doi.org/10.1364/OL.29.000775)
 3. Xu, B., Gunn, J. M., Cruz, J. M. D., Lozovoy, V. V., & Dantus, M. (2006). Quantitative investigation of the multiphoton intrapulse interference phase scan method for simultaneous phase measurement and compensation of femtosecond laser pulses. Journal of the Optical Society of America B, 23(4), 750. [https://doi.org/10.1364/JOSAB.23.000750](https://doi.org/10.1364/JOSAB.23.000750)
+
+# Extra images
+### Trace
+Trace indicator. Displays traces collected in iterations 1-4 (indexed as 0-3 in LabVIEW arrays).
+<img width="956" alt="trace_0" src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/9fd3d232-e94c-4a19-8178-97963c715e85">
+
+![Screenshot 2023-08-18 095856](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/5730c1a4-3ade-4383-8fc6-8676d4d9dba1)
+![Screenshot 2023-08-18 095911](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/96d6aee2-0094-4956-bc0c-6ecb5e9b446e)
+![Screenshot 2023-08-18 095926](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/2f94b2c0-b035-40dc-8b9e-e89c9dec5d77)
 
