@@ -18,7 +18,11 @@ This program is used to run the MIIPS procedure on a target beam to achieve tran
 
 Using the packaged Specsoft spectrometer software, the spectrometer (Photon Control SPM 002) should be set to 10ms exposure with 10-15 samples for averaging, depending on the severity of amplitude fluctuations. Adjust the beam intensity using the filter wheel so that the amplitude of the second harmonic of the unmodulated beam is sufficiently high (the larger the better) but not saturating. 
 
-Enable data logging on Excel>"row" mode. Note the logging file path, which should be selected in the [SHG spectrometer file](#spectrometer-file) field. 
+<img src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/74190009-df67-458d-b5b5-d5af9cde7ba1" width="800px" alt="Specsoft program during MIIPS operation">
+
+Enable data logging on Excel>"row" mode. Note the logging file path, which should be selected in the [SHG spectrometer file](#spectrometer-file) field. (note that `.dat` file extension is just a `.txt` file and can be read as one).
+
+<img src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/02da8949-b49f-4e41-a72b-9a47667c1eaf" width="800px" alt="Specsoft data logging">
 
 Determine the I/O port of the SLM, and select it in the [SLM COM Port](#slm-com-port) field. Locate the calibration files generated for both masks using the <a href="https://github.com/mondfleck/SLM-Calibration-2023S">SLM Calibration 2023S</a> program, and select both in the ["Master Mask Calibration" and "Slave Mask Calibration"](calibration-file) fields. Ensure that the correct mask calibration is selected. 
 
@@ -26,19 +30,20 @@ Set the approximate wavelength range of the laser using the [Wavelength range (n
 
 The parameters ["Alpha (rad)", "Gamma (fs)", and "Delta increment (rad)"](#reference-function-parameters) refer to the parameters in the sinusoidal reference function which is being scanned through a delta range of `4pi`. "Alpha" should be kept between `pi`-`2pi` (e.g. `6` rad) so that the entire range of phase is scanned. Gamma should be set to a value near the expected temporal FWHM width of the transform-limited pulse (e.g. `59` fs). Gamma values that are too large will lead to better resolved (narrower) diagonals on the traces but also potentially problematic sidebands, while values that are too small will lead to poorly resolved diagonals that may look more blob-shaped rather than linear. During operation, these diagonals appear on the spectrometer readings as a sharp peak that scans across the spectrum range right-to-left. "Delta increment (rad)" refers to how much the delta is incremented when the reference function is being scanned. A value of `0.1` rad is typical. Smaller increments may lead to more accurate phase retrieval at the cost of longer time.
 
-Use the [Phase folder](#phase-folder) field to specify the location to save the retrieved phase file. It will be automatically named `phase_kick_yymmdd-HHMMSS.txt`.
+Use the [Phase folder](#phase-folder) field to specify the location to save the retrieved phase file. It will be automatically named `MIIPS_phase.txt`.
 
-There are a number of indicators for monitoring progress and checking results. The [Current iteration](#iteration-indicator) indicator displays the current iteration number. The ["reference function" and "second derivative"](#reference-function-indicators) displays the reference function and its second derivative as specified using alpha and gamma. The ["SLM mask file" and "Raw phase file" indicators](#file-indicators) display the path of the saved phase files, and the light will turn on when the files have been successfully saved. Only the "Raw phase file" is relevant—the "SLM mask file" is a legacy feature for compatibility with an older version of Shroyon's Mask Apply program. Finally, the [SLM indicator](#slm-indicator) flashes when the SLM is in operation. Monitor this indicator, as the SLM is known to occasionally have connection issues which may cause it to stop functioning and for the LED indicator on the SLM to turn red. The [STOP button](#stop-button) is used to stop the program when the MIIPS process is complete. 
+There are a number of indicators for monitoring progress and checking results. The [Current iteration](#iteration-indicator) indicator displays the current iteration number. The ["reference function" and "second derivative"](#reference-function-indicators) displays the reference function and its second derivative as specified using alpha and gamma. The [File location](#file-indicator) indicator displays the path of the saved phase file, and the light will turn on when the files have been successfully saved. Finally, the [SLM indicator](#slm-indicator) flashes when the SLM is in operation. Monitor this indicator, as the SLM is known to occasionally have connection issues which may cause it to stop functioning and for the LED indicator on the SLM to turn red. The [STOP button](#stop-button) is used to stop the program when the MIIPS process is complete. 
 
 The two graphs are used for checking results after processing. The [phase graphs](#phase-graph) are on the left, with the best approximation for the phase at each iteration. The phase curves should appear to somewhat converge (the differences between each iteration should be decreasing), although if the set range is too wide, the . The [MIIPS traces](#trace-indicator) for each iteration can be found on the right. Using the index control just left of the graph, the signature diagonal lines in the MIIPS should visually become straighter. There are also dots (in actuality LabVIEW cursors) which mark the regions in which maximums in the trace are searched for (green dots) and the location of those maximums (white plus-signs). These maximums should also straighten out, although this may not always occur in the fringes due to low signal-to-noise. These cursors help with troubleshooting any issues, since we can ensure that maximums are being found where we expect (and if not, make the necessary changes). 
 
 The compensation phase is applied on the SLM after the program runs, so that the pulse may be viewed on the autocorrelator immediately after MIIPS is run. The output file can be used in the SLM Mask Apply program. Compare post-MIIPS kick with the probe beam to see how well the phase was corrected for. 
 
 # Interface
-![fp](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/8c680555-e56a-4623-87f1-c1352cc97334)
+![Screenshot 2023-08-18 095841](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/0c5cfe88-fcab-45aa-b3d6-dff204f0459b)
+
 
 ## Spectrometer file
-![specfile](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/af6e87a3-5dc9-4b30-ae02-dd8497845ca3)
+<img width="309" alt="Screenshot 2023-08-18 at 3 37 16 PM" src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/8542239e-220c-4be0-93ae-503b8a50981e">
 
 - Select continuously written spectrometer data file
 
@@ -70,7 +75,8 @@ The compensation phase is applied on the SLM after the program runs, so that the
 - Indicates currently running iteration
 
 ## Reference function parameters
-![reffun](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/89405269-1d61-4af4-8f53-429351256008)
+<img width="311" alt="reffun" src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/44573d24-0dc2-43c8-a0b3-78e61945858c">
+
 
 - Parameters for the reference function in MIIPS scans, `f(omega) = alpha*cos(gamma*omega - delta)` or in wavelengths, `f(lambda) = alpha*cos(gamma*2pi*c/lambda - delta)`. 
     - Alpha: should be at least `pi`, usually <`2pi` so that the reference function spans the entire `2pi` range of phases
@@ -78,19 +84,19 @@ The compensation phase is applied on the SLM after the program runs, so that the
     - Delta increment: the amount that delta is incremented each time. Typically set at `0.1`. Smaller increments may increase correction abilities at the cost of extended running time.
 
 ## Reference function indicators
-![reffuninds](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/27a071fc-ada6-489f-bda0-2c1eb9f5f886)
+<img width="383" alt="Screenshot 2023-08-18 at 3 44 44 PM" src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/f7934498-b347-4e16-b46b-f4ac1aec8109">
 
-- Indicates used reference function and second derivative of reference function.
+- Indicates used reference function and second derivative of reference function. (may be too long to display, hover over arrow in LabVIEW to display full string)
 
 ## Phase folder
-![phasefolder](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/418e4170-deb0-4af3-9bfc-2ae11ea134ce)
+<img width="405" alt="Screenshot 2023-08-18 at 3 46 10 PM" src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/d688a80d-e910-4e35-811e-0993fc5c8054">
 
 - Location to save file containing retrieved phase
 
-## File indicators
-![fileindicator](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/daf7609b-21f6-462b-8fe1-4c86f10f7c46)
+## File indicator
+<img width="410" alt="Screenshot 2023-08-18 at 3 47 05 PM" src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/42ce3b82-c04d-497e-8de2-cca6c0cea7a3">
 
-- Displays locations that files were saved in. Indicator lights will light up once file is saved successfully.
+- Displays path of saved phase file. Indicator lights will light up once file is saved successfully.
 
 ## SLM indicator
 ![SLMindicator](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/58918cd1-91ef-4850-92ae-2ab0245355f2)
@@ -103,7 +109,7 @@ The compensation phase is applied on the SLM after the program runs, so that the
 - Quits program after processing is finished and graphs have been checked.
 
 ## Phase graph
-![phasegraphs](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/03b7a528-abd1-44c5-81d4-b25dffe9775c)
+<img width="686" alt="phasegraphs" src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/b90fb00d-7192-41a6-8cbe-b5e785935b91">
 
 - Plots the total retrieved phase at each iteration. 
 
@@ -133,7 +139,7 @@ All read and written files are tab-delimited text (`.txt`) files (note that Wind
 
 # Extra images
 ### Trace
-Trace indicator. Displays traces collected in iterations 1-4 (indexed as 0-3 in LabVIEW arrays).
+Trace indicator. Displays traces collected in iterations 1-4 (indexed as 0-3 in LabVIEW arrays). Observe the characteristic diagonals straightening out.
 <img width="956" alt="trace_0" src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/9fd3d232-e94c-4a19-8178-97963c715e85">
 
 ![Screenshot 2023-08-18 095856](https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/5730c1a4-3ade-4383-8fc6-8676d4d9dba1)
