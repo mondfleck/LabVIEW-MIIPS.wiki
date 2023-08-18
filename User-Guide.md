@@ -127,12 +127,14 @@ This program was developed in tandem with the SLM Mask Apply programs developed 
 ## File format
 All read and written files are tab-delimited text (`.txt`) files (note that Windows may mark them with `.xls` extension if they have been opened using Excel, which does not affect functionality). Tab-delimited files have column separators represented by the `\t` (tab) character, and rows separated by the `\n` (newline) character. This allows the files to be interpreted as a two-dimensional table, which can be easily viewed by opening the file in Excel. The formatting of each file is listed below (row and column headers not present in file). 
 
-- Raw phase file (`phase_kick_yymmdd-HHMMSS.txt`)
+- Phase file (`MIIPS_phase.txt`)
 
 |         |    col_0   |   col_1    | ...| col_n      |
 |---------|------------|------------|----|------------|
 |**row_0**|wavelength_0|wavelength_1| ...|wavelength_n|
 |**row_1**|  phase_0   |  phase_1   | ...|  phase_n   |
+
+See [example files](https://github.com/mondfleck/LabVIEW-MIIPS/tree/main/Example%20files) for specific examples. 
 
 # Further reading and references
 1. Coello, Y., Lozovoy, V. V., Gunaratne, T. C., Xu, B., Borukhovich, I., Tseng, C., Weinacht, T., & Dantus, M. (2008). Interference without an interferometer: A different approach to measuring, compressing, and shaping ultrashort laser pulses. Journal of the Optical Society of America B, 25(6), A140. [https://doi.org/10.1364/JOSAB.25.00A140](https://doi.org/10.1364/JOSAB.25.00A140)
