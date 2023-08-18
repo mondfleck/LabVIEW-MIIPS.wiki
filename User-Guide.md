@@ -117,7 +117,7 @@ The compensation phase is applied on the SLM after the program runs, so that the
 <img width="956" alt="trace_0" src="https://github.com/mondfleck/LabVIEW-MIIPS/assets/88857710/9fd3d232-e94c-4a19-8178-97963c715e85">
 
 - Displays the trace at each iteration as an intensity graph. The traces should straighten out as iterations progress. The green dots mark the boundaries for the regions where maximums are searched for, while the white plus-signs indicate where the maximums are found. 
-[Extra images](#trace)
+([More images](#trace))
 
 # Compatibility
 This program was developed in tandem with the SLM Mask Apply programs developed by Shroyon at the Ultrafast Coherent Control Group at UBC. It was developed on LabVIEW 19.0.
